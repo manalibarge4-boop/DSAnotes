@@ -31,6 +31,16 @@ class Queue:
         else:
             self.rear.next = new_node
             self.rear = new_node
+    def dequeue(self):
+        if self.front is None:
+            print("Queue is empty")
+        else:
+            temp = self.front
+            self.front = self.front.next
+    
+            if self.front is None:
+                self.rear = None
+            print("Deleted elements:", temp.data)
 
     def reverse(self):
         temp_stack = Stack()
@@ -65,6 +75,10 @@ q.enqueue(40)
 q.enqueue(50)
 
 print("Queue element:")
+q.display()
+
+q.dequeue()
+print("Deleted element:")
 q.display()
 
 q.reverse()

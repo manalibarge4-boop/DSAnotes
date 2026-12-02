@@ -35,4 +35,16 @@ class queue:
             while temp is not None:
                 print(temp.data)
                 temp = temp.next
-                
+    
+    def reverse(self):
+        temp_stack = stack()
+
+        while self.front is not None:
+            temp = self.front
+            self.front = self.front.next
+            temp_stack.push(temp.data)
+        self.rear = None
+        while not temp_stack.isempty():
+            data = temp_stack.top.data
+            temp_stack.pop()
+            self.enqueue(data)
